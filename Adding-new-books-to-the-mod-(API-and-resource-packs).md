@@ -2,8 +2,8 @@
 
 Guidebook has 3 ways to declare new books, designed for different purposes:
 
-1. [Using the book registry API](Book_Registry).
-2. [Using the configuration folder](Configuration_Folder).
+1. [Using the book registry API](#Book_Registry).
+2. [Using the configuration folder](#Configuration_Folder).
 3. [Using resource packs](#Resource_Packs).
 
 ## Book Registry
