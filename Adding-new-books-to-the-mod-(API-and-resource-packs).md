@@ -40,7 +40,11 @@ This JSON-formatted file will contain a single array, with the list of books ins
 [ "domain1:path/book1.xml", "domain2:path/book2.xml" ]
 ```
 
-If you don't know what resource domain to use, the preferred fallback should always be 'gbook' and not 'minecraft'. This is to avoid any potential future conflicts if Mojang ever decides to add resource-based custom books to the game. An example of structure is as follows:
+The `books.json` files are additive. That means an upper resource pack will not be able to remove books registered by a lower one, unlike normal resources which are replaced by upper packs.
+
+### Remarks
+
+If you don't know what resource domain to use, the preferred fallback should always be `gbook` and not `minecraft`. This is to avoid any potential future conflicts if Mojang ever decides to add resource-based custom books to the game. An example of structure is as follows:
 
 ```
 assets/
@@ -50,5 +54,3 @@ assets/
       book1.xml
       book2.xml
 ```
-
-These resources are additive. That means an upper resource pack will not be able to remove books registered by a lower one, unlike normal resources which are replaced by upper packs.
