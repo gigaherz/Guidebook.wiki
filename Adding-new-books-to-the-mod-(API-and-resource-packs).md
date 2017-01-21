@@ -44,7 +44,9 @@ The `books.json` files are additive. That means an upper resource pack will not 
 
 ### Remarks
 
-If you don't know what resource domain to use, the preferred fallback should always be `gbook` and not `minecraft`. This is to avoid any potential future conflicts if Mojang ever decides to add resource-based custom books to the game. An example of structure is as follows:
+If you don't know what resource domain to use, the preferred fallback should always be `gbook` and not `minecraft`. This is to avoid any potential future conflicts if Mojang ever decides to add resource-based custom books to the game. 
+
+An example of structure is as follows:
 
 ```
 assets/
