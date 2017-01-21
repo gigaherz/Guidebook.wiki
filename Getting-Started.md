@@ -19,6 +19,7 @@ Chapters are split into pages. Pages can also have an 'id' attribute.
   <page>
     ...
   </page>
+  ...
 </chapter>
 ```
 
