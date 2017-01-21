@@ -42,7 +42,7 @@ This JSON-formatted file will contain a single array, with the list of books ins
 
 The `books.json` files are additive. That means an upper resource pack will not be able to remove books registered by a lower one, unlike normal resources which are replaced by upper packs.
 
-### Remarks
+## Remarks
 
 If you don't know what resource domain to use, the preferred fallback should always be `gbook` and not `minecraft`. This is to avoid any potential future conflicts if Mojang ever decides to add resource-based custom books to the game. 
 
@@ -51,6 +51,16 @@ An example of structure is as follows:
 ```
 assets/
   gbook/
+    books.json -- with contents [ "gbook:books/book1.xml", "gbook:books/book2.xml" ]
+    books/
+      book1.xml
+      book2.xml
+```
+
+If you use the configuration folder instead (for a modpack), this will be:
+
+```
+config/books/
     books.json -- with contents [ "gbook:books/book1.xml", "gbook:books/book2.xml" ]
     books/
       book1.xml
