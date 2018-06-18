@@ -8,34 +8,6 @@ See the Table of Contents on the right for the main help topics.
 
 ## Very Incomplete FAQ / Cheat Sheet
 
-### How do I add a book into a mod?
-
-Use the `BookRegistryevent`. It only gets called on the client.
-
-### How do I add a book into a modpack?
-
-Use the configuration folder. The mod looks for XML files in `<instance>/config/books/`, and it will look for images in `<instance>/config/books/resources/textures/`. See the page on adding books for more detail.
-
-### How do I get the book?
-
-If you want to spawn one book, you can give it to yourself ingame:
-
-```
-/give @p gbook:guidebook 1 0 {Book:"gbook:whatever.xml"}
-```
-
-### How do I give the book to all players when they join?
-
-If you want all new players to get the book (or existing players if you added a book after the fact), use the config file:
-
-```
-books {
-   S:GiveOnFirstJoin <
-      gbook:whatever.xml
-   >
-}
-```
-
 ### How do I give a book a title?
 
 Specify the text in the book tag, like `<book title="This is an exmpale">`.
@@ -77,3 +49,58 @@ The mod will look for files with the right language code in the filename, when t
 
 If the user language is `ca_es`, the mod will load `gbook:demo.ca_es.xml` if present, instead of `gbook:demo.xml`.
 
+### How do I add a book into a mod?
+
+Use the `BookRegistryevent`. It only gets called on the client.
+
+### How do I add a book into a modpack?
+
+Use the configuration folder. The mod looks for XML files in `<instance>/config/books/`, and it will look for images in `<instance>/config/books/resources/textures/`. See the page on adding books for more detail.
+
+### How do I get the book?
+
+If you want to spawn one book, you can give it to yourself ingame:
+
+```
+/give @p gbook:guidebook 1 0 {Book:"gbook:whatever.xml"}
+```
+
+### How do I give the book to all players when they join?
+
+If you want all new players to get the book (or existing players if you added a book after the fact), use the config file:
+
+```
+books {
+   S:GiveOnFirstJoin <
+      gbook:whatever.xml
+   >
+}
+```
+
+### ... And as a mod?
+
+I don't like mods giving people items by default (modpacks can use the config if they want), but since people will inevitably keep asking...
+
+First ask forge to give you an itemstack of the book (ItemStackHolder helps keep this as a soft dependency):
+```java
+@GameRegistry.ItemStackHolder(value = "gbook:guidebook", nbt = "{Book:\"MODID:pathToTheBook.xml\"}")
+public static ItemStack gbookStack;
+---
+
+Then, give yourself a handler for `EntityJoinWorldEvent`, and use some system such as the entity tags, to mark the player persistently:
+```java
+// Give one gbook per player on first join
+@SubscribeEvent
+@Optional.Method(modid = "gbook")
+public static void checkGbookGiven(EntityJoinWorldEvent event)
+{
+    final Entity entity = event.getEntity();
+    final String bookPlayerTag = "MODID:someTagLikeGbookGiven";
+
+    if (entity instanceof EntityPlayer && !entity.getEntityWorld().isRemote && !entity.getTags().contains(bookPlayerTag))
+    {
+        ItemHandlerHelper.giveItemToPlayer((EntityPlayer) entity, gbookStack.copy());
+        entity.addTag(bookPlayerTag);
+    }
+}
+```
