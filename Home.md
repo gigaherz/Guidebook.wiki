@@ -1,4 +1,4 @@
-# Welcome to the Guidebook wiki!
+### Welcome to the Guidebook wiki!
 
 This wiki is a work in progress.
 
