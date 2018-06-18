@@ -85,7 +85,7 @@ First ask forge to give you an itemstack of the book (ItemStackHolder helps keep
 ```java
 @GameRegistry.ItemStackHolder(value = "gbook:guidebook", nbt = "{Book:\"MODID:pathToTheBook.xml\"}")
 public static ItemStack gbookStack;
----
+```
 
 Then, give yourself a handler for `EntityJoinWorldEvent`, and use some system such as the entity tags, to mark the player persistently:
 ```java
