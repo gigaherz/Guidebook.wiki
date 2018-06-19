@@ -41,8 +41,6 @@ or
 
 ### How do I make part of the book show conditionally?
 
-TODO: Write me -- see this link for examples: https://gist.github.com/gigaherz/7efeb2c17b05c179b970e4e0d3727714
-
 First, declare a condition in the top level of the document (inside `<book>`):
 ```xml
 <conditions>
