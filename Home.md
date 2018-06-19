@@ -10,7 +10,7 @@ See the Table of Contents on the right for the main help topics.
 
 ### How do I give a book a title?
 
-Specify the text in the book tag, like `<book title="This is an exmpale">`.
+Specify the text in the book tag, like `<book title="This is an example">`.
 
 ### How do I give a book a cover image?
 
