@@ -43,6 +43,18 @@ or
 
 TODO: Write me -- see this link for examples: https://gist.github.com/gigaherz/7efeb2c17b05c179b970e4e0d3727714
 
+First, declare a condition in the top level of the document (inside `<book>`):
+```xml
+<conditions>
+    <item-exists name="ingot_exists" registry-name="minecraft:iron_ingot"/>
+</conditions>
+```
+
+Then, you can use the condition in a chapter, section, or paragraph:
+```xml
+<chapter condition="ingot_exists">
+```
+
 ### How do I make the book in multiple languages?
 
 The mod will look for files with the right language code in the filename, when trying to load the book.
