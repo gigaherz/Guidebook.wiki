@@ -61,7 +61,7 @@ If the user language is `ca_es`, the mod will load `gbook:demo.ca_es.xml` if pre
 
 ### How do I add a book into a mod?
 
-Use the `BookRegistryevent`. It only gets called on the client.
+Use the `BookRegistryEvent`. It only gets called on the client.
 
 ### How do I add a book into a modpack?
 
@@ -72,19 +72,17 @@ Use the configuration folder. The mod looks for XML files in `<instance>/config/
 If you want to spawn one book, you can give it to yourself ingame:
 
 ```
-/give @p gbook:guidebook 1 0 {Book:"gbook:whatever.xml"}
+/give @p gbook:guidebook{Book:"gbook:demobook.xml"} 1
 ```
 
 ### How do I give the book to all players when they join?
 
-If you want all new players to get the book (or existing players if you added a book after the fact), use the config file:
+If you want all new players to get the book (or existing players if you added a book after the fact), use the server config file:
 
 ```
-books {
-   S:GiveOnFirstJoin <
-      gbook:whatever.xml
-   >
-}
+[general]
+	#List of books to give to the player when they join. Applied retroactively to existing players if a new book is added to the list.
+	give_on_first_join = [ "the:book.xml" ]
 ```
 
 ### ... And as a mod?
@@ -93,24 +91,31 @@ I don't like mods giving people items by default (modpacks can use the config if
 
 First ask forge to give you an itemstack of the book (ItemStackHolder helps keep this as a soft dependency):
 ```java
-@GameRegistry.ItemStackHolder(value = "gbook:guidebook", nbt = "{Book:\"MODID:pathToTheBook.xml\"}")
-public static ItemStack gbookStack;
+    public static final RegistryObject<GuidebookItem> GUIDEBOOK_ITEM = RegistryObject.of(new ResourceLocation("gbook","guidebook"), ForgeRegistries.ITEMS);
+    public static final Lazy<ItemStack> MY_BOOK = Lazy.of(() -> GUIDEBOOK_ITEM.map(item -> {
+        ItemStack stack = new ItemStack(item);
+        CompoundNBT tag = stack.getOrCreateTag();
+        tag.putString("Book", "my:book.xml");
+        return stack;
+    }).orElse(ItemStack.EMPTY)));
 ```
 
 Then, give yourself a handler for `EntityJoinWorldEvent`, and use some system such as the entity tags, to mark the player persistently:
 ```java
-// Give one gbook per player on first join
-@SubscribeEvent
-@Optional.Method(modid = "gbook")
-public static void checkGbookGiven(EntityJoinWorldEvent event)
-{
-    final Entity entity = event.getEntity();
-    final String bookPlayerTag = "MODID:someTagLikeGbookGiven";
-
-    if (entity instanceof EntityPlayer && !entity.getEntityWorld().isRemote && !entity.getTags().contains(bookPlayerTag))
+    // Give one gbook per player on first join
+    @SubscribeEvent
+    public static void checkGbookGiven(EntityJoinWorldEvent event)
     {
-        ItemHandlerHelper.giveItemToPlayer((EntityPlayer) entity, gbookStack.copy());
-        entity.addTag(bookPlayerTag);
+        if (MY_BOOK.get().getCount() > 0)
+        {
+            final Entity entity = event.getEntity();
+            final String bookPlayerTag = "MODID:someTagLikeGbookGiven";
+
+            if (entity instanceof PlayerEntity && !entity.getEntityWorld().isRemote && !entity.getTags().contains(bookPlayerTag))
+            {
+                ItemHandlerHelper.giveItemToPlayer((PlayerEntity) entity, MY_BOOK.get().copy());
+                entity.addTag(bookPlayerTag);
+            }
+        }
     }
-}
 ```
