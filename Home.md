@@ -97,7 +97,7 @@ First ask forge to give you an itemstack of the book (ItemStackHolder helps keep
         CompoundNBT tag = stack.getOrCreateTag();
         tag.putString("Book", "my:book.xml");
         return stack;
-    }).orElse(ItemStack.EMPTY)));
+    }).orElse(ItemStack.EMPTY));
 ```
 
 Then, give yourself a handler for `EntityJoinWorldEvent`, and use some system such as the entity tags, to mark the player persistently:
